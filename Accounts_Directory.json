@@ -1,0 +1,1532 @@
+{
+	"info": {
+		"_postman_id": "bbaf1a97-0f1f-4e0a-84d0-35f7ea25ad48",
+		"name": "Accounts_Directory",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40661721",
+		"_collection_link": "https://ospree.postman.co/workspace/Ospree-Internal-Workspace~823ebd3c-240b-4c9e-80d6-de03b6f61cb2/collection/40661721-bbaf1a97-0f1f-4e0a-84d0-35f7ea25ad48?action=share&source=collection_link&creator=40661721"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "Login Customer 2",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"access_token\", jsonData.access_token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "jasper.gabriel+customer2@ospree.io",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "Admin!123",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								},
+								{
+									"key": "",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/ui/users/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"ui",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIwMTk5MzI3ZC0yYzM3LTczOTQtYmEwMi1mYjMyNjExM2Q3OTMiLCJhdWQiOlsib3NwcmVlOmF1dGgiXSwicmlkIjoyLCJiaWQiOiIwMTk2YWQwYi0wZGU5LTc3NzYtYWQ2NC05NTkzZmEyOGI2NDQiLCJjc2kiOjEsInV0cCI6ImV4dCIsImlhdCI6MTc1NzQ5NDI1OCwiZXhwIjoxNzU3NTAxNDU4fQ.qONa82gLn_nwN-BQep-ZgV-9u9r9L20kfCjV7F3HFio",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Account",
+			"item": [
+				{
+					"name": "Create Account (individual - non-customer)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Create Account (individual - non-customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});",
+									"",
+									"let response = pm.response.json();",
+									"if (response.data && response.data.reference_id) {",
+									"    pm.collectionVariables.set(\"reference_id\", response.data.reference_id);",
+									"    console.log(\"Reference ID:\", response.data.reference_id);",
+									"} else {",
+									"    console.warn(\"reference_id not found in response\");",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const _ = require('lodash');",
+									"function randomString(minValue, maxValue, dataSet = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') {",
+									"    if (!minValue) {",
+									"        minValue = 10;",
+									"        maxValue = 10;",
+									"    }",
+									"",
+									"    if (!maxValue) {",
+									"        maxValue = minValue;",
+									"    }",
+									"",
+									"    let length = _.random(minValue, maxValue),",
+									"        randomString = \"\";",
+									"",
+									"    for (let i = 0; i < length; i++)",
+									"        randomString += dataSet.charAt(Math.floor(Math.random() * dataSet.length));",
+									"    return randomString;",
+									"}",
+									"",
+									"//Random first name",
+									"function randomFirstName() {",
+									"    const firstNames = [",
+									"        \"James\", \"Mary\", \"John\", \"Patricia\", \"Robert\", \"Jennifer\", \"Michael\", \"Linda\",",
+									"        \"William\", \"Elizabeth\", \"David\", \"Barbara\", \"Richard\", \"Susan\", \"Joseph\", \"Jessica\",",
+									"        \"Thomas\", \"Sarah\", \"Charles\", \"Karen\", \"Christopher\", \"Nancy\", \"Daniel\", \"Lisa\",",
+									"        \"Matthew\", \"Betty\", \"Anthony\", \"Margaret\", \"Mark\", \"Sandra\", \"Donald\", \"Ashley\",",
+									"        \"Steven\", \"Kimberly\", \"Paul\", \"Emily\", \"Andrew\", \"Donna\", \"Joshua\", \"Michelle\"",
+									"    ];",
+									"",
+									"    const randomIndex = Math.floor(Math.random() * firstNames.length);",
+									"    return firstNames[randomIndex];",
+									"}",
+									"",
+									"//Random middle name",
+									"function randomMiddleName(minValue = 1, maxValue = 1) {",
+									"    const middleNames = [",
+									"        \"Allen\", \"Grace\", \"Marie\", \"Lee\", \"Ann\", \"Rose\", \"James\", \"Lynn\",",
+									"        \"Ray\", \"Mae\", \"Lou\", \"Claire\", \"Jay\", \"Jean\", \"Paul\", \"Kate\",",
+									"        \"Hope\", \"John\", \"Sue\", \"Dean\", \"Faith\", \"Eve\", \"Scott\", \"Ruth\"",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * middleNames.length);",
+									"        result.push(middleNames[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"// Random Last Name",
+									"function randomLastName(minValue = 1, maxValue = 1) {",
+									"    const lastNames = [",
+									"        \"Smith\", \"Johnson\", \"Williams\", \"Brown\", \"Jones\", \"Garcia\", \"Miller\", \"Davis\",",
+									"        \"Rodriguez\", \"Martinez\", \"Hernandez\", \"Lopez\", \"Gonzalez\", \"Wilson\", \"Anderson\",",
+									"        \"Thomas\", \"Taylor\", \"Moore\", \"Jackson\", \"Martin\", \"Lee\", \"Perez\", \"Thompson\",",
+									"        \"White\", \"Harris\", \"Sanchez\", \"Clark\", \"Ramirez\", \"Lewis\", \"Robinson\", \"Walker\"",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * lastNames.length);",
+									"        result.push(lastNames[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"// Random 2-letter country code in Europe",
+									"function randomEuropeCountryCode(minValue = 1, maxValue = 1) {",
+									"    const countryCodes = [",
+									"        \"AL\", // Albania",
+									"        \"AD\", // Andorra",
+									"        \"AT\", // Austria",
+									"        \"BY\", // Belarus",
+									"        \"BE\", // Belgium",
+									"        \"BG\", // Bulgaria",
+									"        \"HR\", // Croatia",
+									"        \"CY\", // Cyprus",
+									"        \"DK\", // Denmark",
+									"        \"EE\", // Estonia",
+									"        \"FI\", // Finland",
+									"        \"FR\", // France",
+									"        \"DE\", // Germany",
+									"        \"GR\", // Greece",
+									"        \"HU\", // Hungary",
+									"        \"IS\", // Iceland",
+									"        \"IE\", // Ireland",
+									"        \"IT\", // Italy",
+									"        \"LV\", // Latvia",
+									"        \"LT\", // Lithuania",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * countryCodes.length);",
+									"        result.push(countryCodes[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"function randomEuropeCountryCode2(minValue = 1, maxValue = 1) {",
+									"    const countryCodes2 = [",
+									"        \"SK\", // Slovakia",
+									"        \"SI\", // Slovenia",
+									"        \"ES\", // Spain",
+									"        \"SE\", // Sweden",
+									"        \"CH\", // Switzerland",
+									"        \"TR\", // Turkey",
+									"        \"UA\", // Ukraine",
+									"        \"GB\", // United Kingdom",
+									"        \"VA\"  // Vatican City",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * countryCodes2.length);",
+									"        result.push(countryCodes2[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"",
+									"pm.variables.set('randomFirstName', randomFirstName());",
+									"pm.variables.set('randomMiddleName', randomMiddleName());",
+									"pm.variables.set('randomLastName', randomLastName());",
+									"pm.variables.set('randomString', randomString());",
+									"pm.variables.set('randomEuropeCountryCode', randomEuropeCountryCode());",
+									"pm.variables.set('randomEuropeCountryCode2', randomEuropeCountryCode2());",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reference_id\": \"{{randomString}}\",\n  \"account_type\": \"individual\",\n  \"email\": \"you@company.com\",\n  \"account_category\": \"non-customer\",\n  \"individual\": {\n    \"date_of_birth\": \"1988-06-27\",\n    \"place_of_birth\": \"Malaysia\",\n    \"nationality_country\": \"{{randomEuropeCountryCode}}\",\n    \"individual_name\": {\n      \"name_type\": \"LEGL\",\n      \"name_first\": \"{{randomFirstName}}\",\n      \"name_middle\": \"{{randomMiddleName}}\",\n      \"name_last\": \"{{randomLastName}}\"\n    },\n    \"individual_localname\": {\n      \"name_type\": \"LEGL\",\n      \"name_first\": \"John\",\n      \"name_middle\": \"Mark\",\n      \"name_last\": \"Doe\"\n    }\n  },\n  \"address\": {\n    \"address_type\": \"GEOG\",\n    \"address_line\": \"Apt 123\",\n    \"address_street_no\": \"456\",\n    \"address_street_name\": \"Elm Street\",\n    \"address_building_name\": \"Elmwood Apartments\",\n    \"address_floor\": \"15\",\n    \"address_room\": \"1503\",\n    \"address_postbox\": \"PO Box 789\",\n    \"address_city\": \"New Pork\",\n    \"address_region\": \"New Pork\",\n    \"address_district\": \"Manhunt-an\",\n    \"address_postcode\": \"10001\",\n    \"address_country_code\": \"{{randomEuropeCountryCode2}}\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Account (individual - customer)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function randomString(minValue, maxValue, dataSet = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') {",
+									"    if (!minValue) {",
+									"        minValue = 10;",
+									"        maxValue = 10;",
+									"    }",
+									"",
+									"    if (!maxValue) {",
+									"        maxValue = minValue;",
+									"    }",
+									"",
+									"    let length = _.random(minValue, maxValue),",
+									"        randomString = \"\";",
+									"",
+									"    for (let i = 0; i < length; i++)",
+									"        randomString += dataSet.charAt(Math.floor(Math.random() * dataSet.length));",
+									"    return randomString;",
+									"}",
+									"",
+									"//Random first name",
+									"function randomFirstName() {",
+									"    const firstNames = [",
+									"        \"James\", \"Mary\", \"John\", \"Patricia\", \"Robert\", \"Jennifer\", \"Michael\", \"Linda\",",
+									"        \"William\", \"Elizabeth\", \"David\", \"Barbara\", \"Richard\", \"Susan\", \"Joseph\", \"Jessica\",",
+									"        \"Thomas\", \"Sarah\", \"Charles\", \"Karen\", \"Christopher\", \"Nancy\", \"Daniel\", \"Lisa\",",
+									"        \"Matthew\", \"Betty\", \"Anthony\", \"Margaret\", \"Mark\", \"Sandra\", \"Donald\", \"Ashley\",",
+									"        \"Steven\", \"Kimberly\", \"Paul\", \"Emily\", \"Andrew\", \"Donna\", \"Joshua\", \"Michelle\"",
+									"    ];",
+									"",
+									"    const randomIndex = Math.floor(Math.random() * firstNames.length);",
+									"    return firstNames[randomIndex];",
+									"}",
+									"",
+									"//Random middle name",
+									"function randomMiddleName(minValue = 1, maxValue = 1) {",
+									"    const middleNames = [",
+									"        \"Allen\", \"Grace\", \"Marie\", \"Lee\", \"Ann\", \"Rose\", \"James\", \"Lynn\",",
+									"        \"Ray\", \"Mae\", \"Lou\", \"Claire\", \"Jay\", \"Jean\", \"Paul\", \"Kate\",",
+									"        \"Hope\", \"John\", \"Sue\", \"Dean\", \"Faith\", \"Eve\", \"Scott\", \"Ruth\"",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * middleNames.length);",
+									"        result.push(middleNames[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"// Random Last Name",
+									"function randomLastName(minValue = 1, maxValue = 1) {",
+									"    const lastNames = [",
+									"        \"Smith\", \"Johnson\", \"Williams\", \"Brown\", \"Jones\", \"Garcia\", \"Miller\", \"Davis\",",
+									"        \"Rodriguez\", \"Martinez\", \"Hernandez\", \"Lopez\", \"Gonzalez\", \"Wilson\", \"Anderson\",",
+									"        \"Thomas\", \"Taylor\", \"Moore\", \"Jackson\", \"Martin\", \"Lee\", \"Perez\", \"Thompson\",",
+									"        \"White\", \"Harris\", \"Sanchez\", \"Clark\", \"Ramirez\", \"Lewis\", \"Robinson\", \"Walker\"",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * lastNames.length);",
+									"        result.push(lastNames[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"// Random 2-letter country code in Europe",
+									"function randomEuropeCountryCode(minValue = 1, maxValue = 1) {",
+									"    const countryCodes = [",
+									"        \"AL\", // Albania",
+									"        \"AD\", // Andorra",
+									"        \"AT\", // Austria",
+									"        \"BY\", // Belarus",
+									"        \"BE\", // Belgium",
+									"        \"BG\", // Bulgaria",
+									"        \"HR\", // Croatia",
+									"        \"CY\", // Cyprus",
+									"        \"DK\", // Denmark",
+									"        \"EE\", // Estonia",
+									"        \"FI\", // Finland",
+									"        \"FR\", // France",
+									"        \"DE\", // Germany",
+									"        \"GR\", // Greece",
+									"        \"HU\", // Hungary",
+									"        \"IS\", // Iceland",
+									"        \"IE\", // Ireland",
+									"        \"IT\", // Italy",
+									"        \"LV\", // Latvia",
+									"        \"LT\", // Lithuania",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * countryCodes.length);",
+									"        result.push(countryCodes[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"function randomEuropeCountryCode2(minValue = 1, maxValue = 1) {",
+									"    const countryCodes2 = [",
+									"        \"SK\", // Slovakia",
+									"        \"SI\", // Slovenia",
+									"        \"ES\", // Spain",
+									"        \"SE\", // Sweden",
+									"        \"CH\", // Switzerland",
+									"        \"TR\", // Turkey",
+									"        \"UA\", // Ukraine",
+									"        \"GB\", // United Kingdom",
+									"        \"VA\"  // Vatican City",
+									"    ];",
+									"",
+									"    let count = _.random(minValue, maxValue);",
+									"    let result = [];",
+									"",
+									"    for (let i = 0; i < count; i++) {",
+									"        const randomIndex = Math.floor(Math.random() * countryCodes2.length);",
+									"        result.push(countryCodes2[randomIndex]);",
+									"    }",
+									"",
+									"    return result.length === 1 ? result[0] : result;",
+									"}",
+									"",
+									"",
+									"pm.variables.set('randomFirstName', randomFirstName());",
+									"pm.variables.set('randomMiddleName', randomMiddleName());",
+									"pm.variables.set('randomLastName', randomLastName());",
+									"pm.variables.set('randomString', randomString());",
+									"pm.variables.set('randomEuropeCountryCode', randomEuropeCountryCode());",
+									"pm.variables.set('randomEuropeCountryCode2', randomEuropeCountryCode2());",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Create Account (individual - customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reference_id\": \"{{randomString}}\",\n  \"account_type\": \"individual\",\n  \"email\": \"you@company.com\",\n  \"account_category\": \"customer\",\n  \"individual\": {\n    \"date_of_birth\": \"1988-06-27\",\n    \"place_of_birth\": \"Malaysia\",\n    \"nationality_country\": \"{{randomEuropeCountryCode}}\",\n    \"individual_name\": {\n      \"name_type\": \"LEGL\",\n      \"name_first\": \"{{randomFirstName}}\",\n      \"name_middle\": \"{{randomMiddleName}}\",\n      \"name_last\": \"{{randomLastName}}\"\n    },\n    \"individual_localname\": {\n      \"name_type\": \"LEGL\",\n      \"name_first\": \"John\",\n      \"name_middle\": \"Mark\",\n      \"name_last\": \"Doe\"\n    }\n  },\n  \"address\": {\n    \"address_type\": \"GEOG\",\n    \"address_line\": \"Apt 123\",\n    \"address_street_no\": \"456\",\n    \"address_street_name\": \"Elm Street\",\n    \"address_building_name\": \"Elmwood Apartments\",\n    \"address_floor\": \"15\",\n    \"address_room\": \"1503\",\n    \"address_postbox\": \"PO Box 789\",\n    \"address_city\": \"New Pork\",\n    \"address_region\": \"New Pork\",\n    \"address_district\": \"Manhunt-an\",\n    \"address_postcode\": \"10001\",\n    \"address_country_code\": \"{{randomEuropeCountryCode2}}\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Account (entity - non-customer)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function randomString(minValue, maxValue, dataSet = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') {",
+									"    if (!minValue) {",
+									"        minValue = 10;",
+									"        maxValue = 10;",
+									"    }",
+									"",
+									"    if (!maxValue) {",
+									"        maxValue = minValue;",
+									"    }",
+									"    const _ = require('lodash');",
+									"    let length = _.random(minValue, maxValue),",
+									"        randomString = \"\";",
+									"",
+									"    for (let i = 0; i < length; i++)",
+									"        randomString += dataSet.charAt(Math.floor(Math.random() * dataSet.length));",
+									"    return randomString;",
+									"}",
+									"",
+									"pm.variables.set('randomString', randomString());",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Create Account (entity - non-customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reference_id\": \"{{randomString}}\",\n  \"account_type\": \"entity\",\n  \"account_category\": \"non-customer\",\n  \"email\": \"you@company.com\",\n  \"customer_id\": \"{{randomString}}\",\n  \"entity\": {\n    \"registration_country\": \"SG\",\n    \"entity_name\": {\n      \"name_type\": \"LEGL\",\n      \"name_legal\": \"Digital Capital\",\n      \"name_business\": \"Digital Capital Pte. Ltd.\"\n    },\n    \"entity_localname\": {\n      \"name_type\": \"LEGL\",\n      \"name_legal\": \"Digital Capital\",\n      \"name_business\": \"Digital Capital Pte. Ltd.\"\n    }\n  },\n  \"address\": {\n    \"address_type\": \"GEOG\",\n    \"address_line\": \"Apt 123\",\n    \"address_street_no\": \"456\",\n    \"address_street_name\": \"Elm Street\",\n    \"address_building_name\": \"Elmwood Apartments\",\n    \"address_floor\": \"15\",\n    \"address_room\": \"1503\",\n    \"address_postbox\": \"PO Box 789\",\n    \"address_city\": \"New York\",\n    \"address_region\": \"New York\",\n    \"address_district\": \"Manhattan\",\n    \"address_postcode\": \"10001\",\n    \"address_country_code\": \"US\"\n  },\n  \"national_id\": {\n    \"national_id_type\": \"RAID\",\n    \"national_id\": \"3523524\",\n    \"registration_authority\": \"RA999999\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Account (entity - customer)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function randomString(minValue, maxValue, dataSet = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ') {",
+									"    if (!minValue) {",
+									"        minValue = 10;",
+									"        maxValue = 10;",
+									"    }",
+									"",
+									"    if (!maxValue) {",
+									"        maxValue = minValue;",
+									"    }",
+									"    const _ = require('lodash');",
+									"    let length = _.random(minValue, maxValue),",
+									"        randomString = \"\";",
+									"",
+									"    for (let i = 0; i < length; i++)",
+									"        randomString += dataSet.charAt(Math.floor(Math.random() * dataSet.length));",
+									"    return randomString;",
+									"}",
+									"",
+									"pm.variables.set('randomString', randomString());",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Create Account (entity - customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reference_id\": \"{{randomString}}\",\n  \"account_type\": \"entity\",\n  \"account_category\": \"customer\",\n  \"email\": \"you@company.com\",\n  \"customer_id\": \"{{randomString}}\",\n  \"entity\": {\n    \"registration_country\": \"SG\",\n    \"entity_name\": {\n      \"name_type\": \"LEGL\",\n      \"name_legal\": \"Digital Capital\",\n      \"name_business\": \"Digital Capital Pte. Ltd.\"\n    },\n    \"entity_localname\": {\n      \"name_type\": \"LEGL\",\n      \"name_legal\": \"Digital Capital\",\n      \"name_business\": \"Digital Capital Pte. Ltd.\"\n    }\n  },\n  \"address\": {\n    \"address_type\": \"GEOG\",\n    \"address_line\": \"Apt 123\",\n    \"address_street_no\": \"456\",\n    \"address_street_name\": \"Elm Street\",\n    \"address_building_name\": \"Elmwood Apartments\",\n    \"address_floor\": \"15\",\n    \"address_room\": \"1503\",\n    \"address_postbox\": \"PO Box 789\",\n    \"address_city\": \"New York\",\n    \"address_region\": \"New York\",\n    \"address_district\": \"Manhattan\",\n    \"address_postcode\": \"10001\",\n    \"address_country_code\": \"US\"\n  },\n  \"national_id\": {\n    \"national_id_type\": \"RAID\",\n    \"national_id\": \"3523524\",\n    \"registration_authority\": \"RA999999\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Account (individual + customer)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for List Account (individual + customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts?page=1&size=50&start_range=2023-01-01&end_range=2025-03-31&sort=last_modified&account_type=individual&account_category=customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "50"
+								},
+								{
+									"key": "start_range",
+									"value": "2023-01-01"
+								},
+								{
+									"key": "end_range",
+									"value": "2025-03-31"
+								},
+								{
+									"key": "sort",
+									"value": "last_modified"
+								},
+								{
+									"key": "account_type",
+									"value": "individual"
+								},
+								{
+									"key": "account_category",
+									"value": "customer"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Account (entity + customer)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for List Account (entity + customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts?page=1&size=50&start_range=2023-01-01&end_range=2025-03-31&sort=last_modified&account_type=entity&account_category=customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "50"
+								},
+								{
+									"key": "start_range",
+									"value": "2023-01-01"
+								},
+								{
+									"key": "end_range",
+									"value": "2025-03-31"
+								},
+								{
+									"key": "sort",
+									"value": "last_modified"
+								},
+								{
+									"key": "account_type",
+									"value": "entity"
+								},
+								{
+									"key": "account_category",
+									"value": "customer"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Account (individual + non-customer)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for List Account (individual + non-customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts?page=1&size=50&start_range=2023-01-01&end_range=2025-10-31&sort=last_modified&account_type=individual&account_category=non-customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "50"
+								},
+								{
+									"key": "start_range",
+									"value": "2023-01-01"
+								},
+								{
+									"key": "end_range",
+									"value": "2025-10-31"
+								},
+								{
+									"key": "sort",
+									"value": "last_modified"
+								},
+								{
+									"key": "account_type",
+									"value": "individual"
+								},
+								{
+									"key": "account_category",
+									"value": "non-customer"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Account (individual + non-customer) Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for List Account (entity + non-customer)\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts?page=1&size=50&start_range=2023-01-01&end_range=2025-12-31&sort=last_modified&account_type=entity&account_category=non-customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "size",
+									"value": "50"
+								},
+								{
+									"key": "start_range",
+									"value": "2023-01-01"
+								},
+								{
+									"key": "end_range",
+									"value": "2025-12-31"
+								},
+								{
+									"key": "sort",
+									"value": "last_modified"
+								},
+								{
+									"key": "account_type",
+									"value": "entity"
+								},
+								{
+									"key": "account_category",
+									"value": "non-customer"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Account Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Account Details\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts/:reference_id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts",
+								":reference_id"
+							],
+							"variable": [
+								{
+									"key": "reference_id",
+									"value": "{{reference_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modify Account",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Modify Account\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fields\": [\n    {\n      \"field\": [\n        \"individual\",\n        \"individual_name\",\n        \"name_first\"\n      ],\n      \"value\": \"Jericho\"\n    },\n    {\n      \"field\": [\n        \"individual\",\n        \"individual_name\",\n        \"name_middle\"\n      ],\n      \"value\": \"Cruz\"\n    },\n    {\n      \"field\": [\n        \"individual\",\n        \"individual_name\",\n        \"name_last\"\n      ],\n      \"value\": \"Mendez\"\n    },\n    {\n      \"field\": [\n        \"customer_id\"\n      ],\n      \"value\": \"{{$randomUUID}}\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts/:reference_id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts",
+								":reference_id"
+							],
+							"variable": [
+								{
+									"key": "reference_id",
+									"value": "{{reference_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Account",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Remove Account\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts/:reference_id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts",
+								":reference_id"
+							],
+							"variable": [
+								{
+									"key": "reference_id",
+									"value": "{{reference_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Account",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Search Account\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/accounts/search?search_term=doe&account_type=individual&account_category=customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"accounts",
+								"search"
+							],
+							"query": [
+								{
+									"key": "search_term",
+									"value": "doe"
+								},
+								{
+									"key": "account_type",
+									"value": "individual",
+									"description": "individual | entity"
+								},
+								{
+									"key": "account_category",
+									"value": "customer",
+									"description": "customer | non-customer"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "VASP",
+			"item": [
+				{
+					"name": "Retrieve VASP",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Retrieve VASP\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/vasps/:vasp_id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"vasps",
+								":vasp_id"
+							],
+							"variable": [
+								{
+									"key": "vasp_id",
+									"value": "UVWDEP"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List VASPs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for List VASPs\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/vasps?page=1&size=100&sort=-vasp_id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"vasps"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Default: 1"
+								},
+								{
+									"key": "size",
+									"value": "100",
+									"description": "Default: 50"
+								},
+								{
+									"key": "sort",
+									"value": "-vasp_id",
+									"description": "can sort by any field. (e.g. \"vasp_id\", or \"-vasp_id\" for descending order)"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lookup VASP",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 for Lookup VASP\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 3 seconds\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"",
+									"pm.test(\"Content-Type is application/json\", function () {",
+									"    pm.response.to.have.header(\"Content-Type\");",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+									"});",
+									"",
+									"pm.test(\"Status field should be success\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"success\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/directory/vasps/search?search_term=Dev Customer VASP 2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"directory",
+								"vasps",
+								"search"
+							],
+							"query": [
+								{
+									"key": "search_term",
+									"value": "Dev Customer VASP 2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "access_token",
+			"value": ""
+		},
+		{
+			"key": "reference_id",
+			"value": ""
+		}
+	]
+}

@@ -1,0 +1,278 @@
+{
+	"info": {
+		"_postman_id": "9d98e5cd-4245-4a6b-a378-4c800d5639a8",
+		"name": "BA_Create_Address",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40661721",
+		"_collection_link": "https://ospree.postman.co/workspace/Ospree-Internal-Workspace~823ebd3c-240b-4c9e-80d6-de03b6f61cb2/collection/40661721-9d98e5cd-4245-4a6b-a378-4c800d5639a8?action=share&source=collection_link&creator=40661721"
+	},
+	"item": [
+		{
+			"name": "Login Customer 1",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "jasper.gabriel+customer1@ospree.io",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "Admin!123",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/ui/users/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"ui",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Addresses",
+			"item": [
+				{
+					"name": "CreateAddress_ETH",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"A 200 status code is returned after the ETH address is screened.\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Screening ETH response time is less than 3000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_self_hosted\": false,\n    \"scan_for_risk\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/analytics/chains/:chain/addresses/:address",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"analytics",
+								"chains",
+								":chain",
+								"addresses",
+								":address"
+							],
+							"variable": [
+								{
+									"key": "chain",
+									"value": "ethereum"
+								},
+								{
+									"key": "address",
+									"value": "0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateAddress_BTC",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"A 200 status code is returned after the BTC address is screened.\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Screening BTC response time is less than 3000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_self_hosted\": false,\n    \"scan_for_risk\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/analytics/chains/:chain/addresses/:address",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"analytics",
+								"chains",
+								":chain",
+								"addresses",
+								":address"
+							],
+							"variable": [
+								{
+									"key": "chain",
+									"value": "bitcoin"
+								},
+								{
+									"key": "address",
+									"value": "bc1q8yj0herd4r4yxszw3nkfvt53433thk0f5qst4g"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateAddress_SOL",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"A 200 status code is returned after the SOL address is screened.\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Screening SOL response time is less than 3000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_self_hosted\": false,\n    \"scan_for_risk\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v2/analytics/chains/:chain/addresses/:address",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"analytics",
+								"chains",
+								":chain",
+								"addresses",
+								":address"
+							],
+							"variable": [
+								{
+									"key": "chain",
+									"value": "solana"
+								},
+								{
+									"key": "address",
+									"value": "PVLZiEMoGwbnfQWKhCRmUmKMNbz649GBQoZksRBaLfP"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"id": "d7df1f2d-7bfd-41c0-85d0-3cc8cf941daa",
+	"name": "DEMO",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "https://flowapi-dev-new.ospree.io",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "access_token",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIwNjc5MGQ1Zi01ODM3LTcwZTctODAwMC02N2Y5MGVmZmU1MDQiLCJhdWQiOlsib3NwcmVlOmF1dGgiXSwicmlkIjoxLCJiaWQiOiIwNjc5MGQ1Ni0xMGNmLTc3MTUtODAwMC0yYWZhNGM2MjRiYjIiLCJjc2kiOjEsInV0cCI6ImludCIsImlhdCI6MTc2MTEwNDU2MCwiZXhwIjoxNzYxMTExNzYwfQ.CJuHs9hvTMkG2FwLU2-_nNsLOOjo2vxKTyU7qbOaog8",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-10-22T04:19:48.303Z",
+	"_postman_exported_using": "Postman/11.68.1"
+}

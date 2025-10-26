@@ -1,0 +1,15 @@
+{
+	"id": "47a273e9-0399-4df3-a93e-aebb0a229d0b",
+	"name": "DEV",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "https://flowapi-dev-new.ospree.io",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-10-22T07:51:55.156Z",
+	"_postman_exported_using": "Postman/11.68.1"
+}
